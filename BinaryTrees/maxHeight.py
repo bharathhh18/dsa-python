@@ -36,6 +36,8 @@ print(x)
 
 #Find the height of the tree 
 #Iterative method
+#TimeC -> O(N)
+#SpaceC -> O(N)
 from collections import deque
 def solveI(root):
     queue=deque([])
