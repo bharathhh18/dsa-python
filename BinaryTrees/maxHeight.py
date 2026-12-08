@@ -23,6 +23,8 @@ three.right=seven
 
 #Find the maximum height of the tree 
 #Recursive method
+#TimeC -> o(N)
+#SpaceC -> O(H) h means height of the tree
 def solve(node):
     if node==None:
         return 0
@@ -31,3 +33,24 @@ def solve(node):
     return 1+max(rightHeight,leftHeight)
 x=solve(one)
 print(x)
+
+#Find the height of the tree 
+#Iterative method
+from collections import deque
+def solveI(root):
+    queue=deque([])
+    queue.append(root)
+    height=0
+    while len(queue)!=0:
+        level_size=len(queue)
+        height+=1
+        for _ in range(level_size):
+            e=queue.popleft()
+            if e.left is not None:
+                queue.append(e.left)
+            if e.right is not None:
+                queue.append(e.right)
+    return height
+print(solveI(one))
+
+    
