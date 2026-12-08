@@ -22,6 +22,7 @@ three.left=six
 three.right=seven
 
 #Find the maximum height of the tree 
+#Recursive method
 def solve(node):
     if node==None:
         return 0
